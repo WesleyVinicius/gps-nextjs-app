@@ -1,90 +1,78 @@
-```markdown
 # Coletor Geodésico GPS — PWA (Next.js)
 
-Aplicação web progressiva desenvolvida como atividade prática da disciplina de **SIG-Web** (Prof. José Rui), voltada à obtenção de coordenadas geodésicas via receptor GNSS de dispositivos móveis e visualização em mapa com cálculo dinâmico de *Bounding Box*.
+Aplicação web progressiva desenvolvida como atividade prática da disciplina de **SIG-Web** (Prof. José Rui). Ela obtém coordenadas geodésicas pelo receptor GNSS de dispositivos móveis e exibe a posição em um mapa, com cálculo dinâmico de *Bounding Box*.
 
 ## Sobre o Projeto
 
-Em vez de recorrer ao desenvolvimento nativo tradicional, esta implementação utiliza recursos modernos do ecossistema web (**Next.js** e **PWA**) para acessar diretamente o sensor de localização do aparelho. A interface exibe os parâmetros geodésicos obtidos e renderiza a posição exata sobre a base cartográfica do OpenStreetMap.
+Em vez de desenvolvimento nativo, o projeto usa recursos modernos da web (**Next.js** e **PWA**) para acessar diretamente o sensor de localização do aparelho. A interface mostra os parâmetros geodésicos capturados e renderiza a posição sobre a base cartográfica do OpenStreetMap.
 
-### Principais Recursos
+## Principais Recursos
 
-* **Leitura GNSS de Alta Precisão:** Utiliza a `Geolocation API` configurada com `enableHighAccuracy: true`, priorizando dados provenientes de satélites em detrimento de triangulação por rede ou Wi-Fi.
-* **Dados Geodésicos Detalhados:** Exibe latitude, longitude, margem de erro horizontal em metros (acompanhada de indicador de qualidade do sinal), altitude e *timestamp* sincronizado.
-* **Mapa Interativo com Bounding Box:** Integração com OpenStreetMap (camada Mapnik) centralizado nas coordenadas capturadas, delimitando uma área aproximada de $1\text{ km}^2$ ($\Delta = 0{,}005^\circ$) com marcador pontual.
-* **Suporte Offline e Instalação (PWA):** Configurado com `manifest.json` (`display: standalone`) e *Service Worker* (`sw.js`) com página de contingência (`offline.html`), permitindo o uso em atividades de campo sem conexão contínua.
+- **Leitura GNSS de alta precisão:** usa a `Geolocation API` com `enableHighAccuracy: true`, priorizando dados de satélite em vez de triangulação por rede ou Wi-Fi.
+- **Dados geodésicos detalhados:** exibe latitude, longitude, margem de erro horizontal em metros (com indicador de qualidade do sinal), altitude e *timestamp*.
+- **Mapa interativo com Bounding Box:** mapa do OpenStreetMap (camada Mapnik) centralizado nas coordenadas capturadas, com marcador e uma área aproximada de 1 km² (Δ = 0,005°).
+- **Instalável e com suporte offline (PWA):** `manifest.json` (`display: standalone`) e *Service Worker* (`sw.js`) com página de contingência (`offline.html`), permitindo uso em campo sem conexão contínua.
 
----
+## Tecnologias
 
-## Tecnologias Utilizadas
+| Categoria | Tecnologia |
+|---|---|
+| Framework | Next.js (App Router) |
+| Linguagem | TypeScript |
+| Estilização | CSS Modules / CSS puro |
+| Cartografia e sensores | Web Geolocation API e OpenStreetMap |
 
-* **Framework:** Next.js (App Router)
-* **Linguagem:** TypeScript
-* **Estilização:** CSS Modules / CSS puro
-* **Cartografia & Sensores:** Web Geolocation API & OpenStreetMap
-
----
-
-## Arquitetura de Arquivos
+## Estrutura de Arquivos
 
 ```text
 gps-nextjs-app/
 ├── app/
-│   ├── globals.css        # Reset e definições globais de estilo
+│   ├── globals.css        # Reset e estilos globais
 │   ├── layout.tsx         # Estrutura base e registro do Service Worker
-│   ├── page.tsx           # Lógica de captura GNSS, cálculo de Bounding Box e estados
-│   └── page.module.css    # Estilização modularizada da interface
+│   ├── page.tsx           # Captura GNSS, cálculo do Bounding Box e estados
+│   └── page.module.css    # Estilos da interface
 ├── public/
-│   ├── manifest.json    # Metadados para instalação como PWA
-│   ├── sw.js            # Gerenciamento de cache e fallback offline
-│   ├── offline.html     # Tela exibida na ausência de conectividade
+│   ├── manifest.json      # Metadados para instalação como PWA
+│   ├── sw.js              # Cache e fallback offline
+│   ├── offline.html       # Tela exibida sem conectividade
 │   └── icons/
-│       └── icon.svg     # Ícone vetorial da aplicação
+│       └── icon.svg       # Ícone vetorial da aplicação
 └── package.json
 ```
 
----
-
-## Ambiente de Desenvolvimento
+## Como Executar
 
 ### Requisitos
-* [Node.js](https://nodejs.org/) (v18 ou mais recente)
-* Gerenciador de pacotes (`npm` ou `yarn`)
 
-### Instalação e Execução
+- [Node.js](https://nodejs.org/) v18 ou superior
+- `npm` ou `yarn`
 
-1. Instale as dependências do projeto:
-   ```bash
-   npm install
-   ```
+### Instalação
 
-2. Inicie o servidor local:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm install
+npm run dev
+```
 
-3. Acesse `http://localhost:3000` no navegador.
-
----
+Depois, acesse `http://localhost:3000` no navegador.
 
 ## Testes em Dispositivos Móveis
 
-Por questões de segurança dos navegadores, a `Geolocation API` opera apenas em contextos seguros (**HTTPS** ou `localhost`). Para validar a captura real em um smartphone:
+A `Geolocation API` só funciona em contextos seguros (**HTTPS** ou `localhost`). Para testar a captura real em um smartphone, há duas opções:
 
-* **Via Rede Local (HTTPS Experimental):**
-  Execute o servidor habilitando certificado local:
-  ```bash
-  npm run dev -- --experimental-https
-  ```
-  Acesse o endereço IP da máquina exibido no terminal (ex.: `[https://192.168.1.15:3000](https://192.168.1.15:3000)`) pelo navegador do celular e aceite o aviso de certificado autoassinado.
+### 1. Rede local com HTTPS
 
-* **Via Deploy em Nuvem (Vercel):**
-  Publique o repositório no GitHub e importe-o na [Vercel](https://vercel.com) para obter automaticamente uma URL pública com certificado SSL válido.
-
----
-
-## Créditos e Autoria
-
-* **Desenvolvimento / Adaptação:** Wesley Vinicius Fernandes
-* **Referência Base:** Prof. José Rui — Disciplina de SIG-Web
+```bash
+npm run dev -- --experimental-https
 ```
+
+Acesse o IP da máquina mostrado no terminal (ex.: `https://192.168.1.15:3000`) pelo navegador do celular e aceite o aviso de certificado autoassinado.
+
+### 2. Deploy na nuvem (Vercel)
+
+Publique o repositório no GitHub e importe-o na [Vercel](https://vercel.com). Ela gera automaticamente uma URL pública com certificado SSL válido.
+
+## Créditos
+
+- **Desenvolvimento e adaptação:** Wesley Vinicius Fernandes
+- **Referência base:** Prof. José Rui — disciplina de SIG-Web
