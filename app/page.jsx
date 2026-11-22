@@ -82,7 +82,7 @@ export default function Home() {
         <span className={styles.tagDisciplina}>SIG-Web • Aula 04.1</span>
         <h1 className={styles.titulo}>Coletor Geodésico GPS</h1>
         <p className={styles.subtitulo}>
-          Captura de coordenadas WGS 84 e renderização cartográfica via PWA (Prof. José Rui).
+          Captura de coordenadas WGS 84 e renderização cartográfica via PWA.
         </p>
       </header>
 
@@ -154,7 +154,7 @@ export default function Home() {
 
       {/* 5. Rodapé */}
       <footer className={styles.rodape}>
-        Disciplina de SIG-Web • PWA funcional em JavaScript puro.
+        Disciplina de SIG-Web • PWA funcional em JavaScript puro. IF Sudeste MG
       </footer>
     </main>
   );
