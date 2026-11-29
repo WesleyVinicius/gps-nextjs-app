@@ -7,6 +7,7 @@ export default function Home() {
   const [leitura, setLeitura] = useState(null);
   const [buscando, setBuscando] = useState(false);
   const [erro, setErro] = useState(null);
+  const [contadorLeituras, setContadorLeituras] = useState(0);
 
   // Tradução amigável dos erros do GPS
   function traduzirErroGPS(erroHardware) {
@@ -44,6 +45,7 @@ export default function Home() {
         precisao: coords.accuracy,
         horario: new Date(posicao.timestamp).toLocaleTimeString("pt-BR"),
       });
+      setContadorLeituras((anterior) => anterior + 1);
       setBuscando(false);
     }
 
@@ -133,6 +135,9 @@ export default function Home() {
             </div>
           </div>
 
+          <p className={styles.contadorLeituras}>
+            Leituras realizadas nesta sessão: {contadorLeituras}
+          </p>
         </section>
       )}
 
